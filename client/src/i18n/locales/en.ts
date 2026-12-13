@@ -54,7 +54,7 @@ export const en: Translation = {
     chooseHospitalHint: 'Your account exists in more than one hospital. Choose where to sign in.',
     back: 'Back',
     welcome: 'Welcome, {{name}}',
-    forbidden: 'That page is not part of your role, so we took you back to your dashboard',
+    forbidden: 'That page is not part of your role, so we took you to your home page',
     brandTitle: 'The whole hospital, one pulse',
     brandBody: 'Emergency, operating rooms, lab and pharmacy, connected by real-time alerts.',
     featureRealtime: 'Real-time alerts between departments',
@@ -2076,7 +2076,6 @@ export const en: Translation = {
   },
   nav: {
     bedMap: 'Bed map',
-    dashboard: 'Dashboard',
     uiGallery: 'Component library',
     departments: 'Departments',
     roomsAndBeds: 'Rooms & beds',
@@ -2135,11 +2134,6 @@ export const en: Translation = {
     title: 'This page is under construction',
     body: 'It will be built in phase {{phase}} of the project plan and appear here.',
     phase: 'Phase {{phase}}',
-  },
-  dashboard: {
-    welcome: 'Welcome, {{name}}',
-    empty:
-      'Your dashboard is empty for now. Sections and tools will appear here as each phase lands.',
   },
   roles: {
     ADMIN: 'Administrator',

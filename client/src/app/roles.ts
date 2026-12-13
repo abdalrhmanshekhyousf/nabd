@@ -1,6 +1,6 @@
 import type { Role } from './session';
 
-/** Each role's own area; its dashboard lives at this path (task 1.19). */
+/** Base path for each protected role area. */
 export const ROLE_HOME: Record<Role, string> = {
   ADMIN: '/admin',
   DOCTOR: '/doctor',

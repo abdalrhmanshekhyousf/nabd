@@ -40,9 +40,9 @@ beforeEach(() => {
 });
 
 describe('navigation data', () => {
-  it.each(ROLES)('%s: starts with the dashboard and stays inside its own area', (role) => {
+  it.each(ROLES)('%s: has work links inside its own area', (role) => {
     const items = itemsOf(role);
-    expect(items[0].labelKey).toBe('nav.dashboard');
+    expect(items.every((item) => item.path.length > 0)).toBe(true);
     const hrefs = items.map((item) => navHref(role, item));
     expect(new Set(hrefs).size).toBe(hrefs.length);
     for (const href of hrefs) expect(canVisit(href, role)).toBe(true);
@@ -56,7 +56,9 @@ describe('navigation data', () => {
 describe('sidebar per role', () => {
   it.each(ROLES)('%s sees exactly its own links', async (role) => {
     signInAs(role);
-    renderAt(ROLE_HOME[role]);
+    const router = renderAt(ROLE_HOME[role]);
+    const landing = role === 'NURSE' ? '/nurse/bed-map' : navHref(role, itemsOf(role)[0]);
+    await waitFor(() => expect(router.state.location.pathname).toBe(landing));
 
     const nav = (await screen.findAllByRole('navigation', { name: 'التنقل الرئيسي' }))[0];
     const links = within(nav).getAllByRole('link');
@@ -97,6 +99,6 @@ describe('placeholder pages', () => {
   it("refuses another role's page", async () => {
     signInAs('PATIENT');
     const router = renderAt('/admin/staff');
-    await waitFor(() => expect(router.state.location.pathname).toBe('/patient'));
+    await waitFor(() => expect(router.state.location.pathname).toBe('/patient/file'));
   });
 });

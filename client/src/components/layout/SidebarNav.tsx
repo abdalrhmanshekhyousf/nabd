@@ -3,7 +3,6 @@ import { useId } from 'react';
 import { useTranslation } from 'react-i18next';
 import { NavLink } from 'react-router';
 import { DEV_GROUP, NAV_BY_ROLE, navHref, type NavGroup } from '@/app/navigation';
-import { ROLE_HOME } from '@/app/roles';
 import { cn } from '@/lib/cn';
 import { calmSpring } from '@/lib/motion';
 import { useSessionStore } from '@/stores/sessionStore';
@@ -40,8 +39,6 @@ export function SidebarNav() {
                   <li key={to}>
                     <NavLink
                       to={to}
-                      // The dashboard link is active only on the dashboard itself.
-                      end={to === ROLE_HOME[role]}
                       className={({ isActive }) =>
                         cn(
                           'group relative flex h-10 items-center gap-3 rounded-lg px-3 text-sm font-medium transition-colors',

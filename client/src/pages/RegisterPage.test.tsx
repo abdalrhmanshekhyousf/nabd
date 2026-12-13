@@ -64,7 +64,7 @@ describe('RegisterPage', () => {
     expect(screen.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '1');
   });
 
-  it('creates the hospital, signs the admin in and opens the admin dashboard', async () => {
+  it('creates the hospital, signs the admin in and opens the admin home page', async () => {
     fake.respond(() => ({
       status: 201,
       data: { accessToken: 'tok', expiresIn: 900, user: ADMIN },
@@ -89,7 +89,7 @@ describe('RegisterPage', () => {
     await u.type(screen.getByLabelText(/تأكيد كلمة السر/), 'Strong1234');
     await u.click(screen.getByRole('button', { name: 'إنشاء المستشفى' }));
 
-    await waitFor(() => expect(router.state.location.pathname).toBe('/admin'));
+    await waitFor(() => expect(router.state.location.pathname).toBe('/admin/departments'));
     expect(fake.calls[0].url).toBe('/auth/register');
     expect(body(0)).toEqual({
       hospital: { name: 'مستشفى الأمل', address: 'حلب', phone: '+963 21 123 4567', email: null },
@@ -159,6 +159,6 @@ describe('HospitalSettingsPage', () => {
   it('is only for the admin', async () => {
     useSessionStore.setState({ status: 'authenticated', user: { ...ADMIN, role: 'DOCTOR' } });
     const router = renderAt('/admin/settings');
-    await waitFor(() => expect(router.state.location.pathname).toBe('/doctor'));
+    await waitFor(() => expect(router.state.location.pathname).toBe('/doctor/patients'));
   });
 });

@@ -109,7 +109,7 @@ describe('PatientRegisterPage', () => {
     await fillDetails(user);
     await user.click(screen.getByRole('button', { name: 'إنشاء الحساب' }));
 
-    await waitFor(() => expect(router.state.location.pathname).toBe('/patient'));
+    await waitFor(() => expect(router.state.location.pathname).toBe('/patient/file'));
     expect(JSON.parse(signUpCall()!.data as string)).toEqual({
       hospitalId: HOSPITALS[1].id,
       fullName: 'سارة الأحمد',

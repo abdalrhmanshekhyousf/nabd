@@ -47,7 +47,7 @@ const STEPS: {
 ];
 
 // Task 1.22: a new administrator creates their hospital and account in two steps,
-// then lands on the admin dashboard already signed in.
+// then lands on the admin home page already signed in.
 export function RegisterPage() {
   const { t } = useTranslation();
   const navigate = useNavigate();

@@ -48,7 +48,7 @@ function ForbiddenRedirect({ to }: { to: string }) {
   return <Redirect to={to} />;
 }
 
-/** Only `role` may enter; anyone else is sent back to their own dashboard. */
+/** Only `role` may enter; anyone else is sent back to their own area. */
 export function RequireRole({ role, children }: { role: Role; children: ReactNode }) {
   const user = useSessionStore((state) => state.user);
   if (!user) return null;
@@ -69,7 +69,7 @@ export function PublicOnly({ children }: { children: ReactNode }) {
   return children;
 }
 
-/** "/" and old links: to the user's dashboard, or to the login page. */
+/** "/" and old links: to the user's role area, or to the login page. */
 export function HomeRedirect() {
   const { status, user } = useSessionStore();
   if (status === 'loading') return <LoadingScreen />;

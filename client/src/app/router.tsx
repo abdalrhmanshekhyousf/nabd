@@ -1,5 +1,5 @@
 import type { ReactElement } from 'react';
-import { Outlet, createBrowserRouter, type RouteObject } from 'react-router';
+import { Navigate, Outlet, createBrowserRouter, type RouteObject } from 'react-router';
 import { NAV_BY_ROLE, type RouteHandle } from '@/app/navigation';
 import { ROLE_HOME } from '@/app/roles';
 import { ROLES, type Role } from '@/app/session';
@@ -22,7 +22,6 @@ const RoomsPage = lazyPage(() => import('@/pages/admin/RoomsPage'), 'RoomsPage')
 const StaffPage = lazyPage(() => import('@/pages/admin/StaffPage'), 'StaffPage');
 const AssignmentsPage = lazyPage(() => import('@/pages/admin/AssignmentsPage'), 'AssignmentsPage');
 const ComingSoonPage = lazyPage(() => import('@/pages/ComingSoonPage'), 'ComingSoonPage');
-const DashboardPage = lazyPage(() => import('@/pages/DashboardPage'), 'DashboardPage');
 const LoginPage = lazyPage(() => import('@/pages/LoginPage'), 'LoginPage');
 const NotFoundPage = lazyPage(() => import('@/pages/NotFoundPage'), 'NotFoundPage');
 const DoctorCallsPage = lazyPage(() => import('@/pages/doctor/DoctorCallsPage'), 'DoctorCallsPage');
@@ -234,8 +233,7 @@ const DETAIL_ROUTES: Partial<Record<Role, RouteObject[]>> = {
   ],
 };
 
-// One protected area per role (/admin, /doctor, ...): its dashboard plus a page
-// for every sidebar link. Pages not built yet show a placeholder (task 1.20).
+// Each protected role area opens a work page at its index.
 const roleAreas: RouteObject[] = ROLES.map((role) => ({
   path: ROLE_HOME[role].slice(1),
   element: (
@@ -246,12 +244,12 @@ const roleAreas: RouteObject[] = ROLES.map((role) => ({
   children: [
     {
       index: true,
-      element: <DashboardPage />,
-      handle: { titleKey: 'nav.dashboard' } satisfies RouteHandle,
+      element: (
+        <Navigate to={role === 'NURSE' ? 'bed-map' : NAV_BY_ROLE[role][0].items[0].path} replace />
+      ),
     },
     ...NAV_BY_ROLE[role]
       .flatMap((group) => group.items)
-      .filter((item) => item.path !== '')
       .map((item) => ({
         path: item.path,
         element: BUILT_PAGES[`${role}:${item.path}`] ?? <ComingSoonPage />,

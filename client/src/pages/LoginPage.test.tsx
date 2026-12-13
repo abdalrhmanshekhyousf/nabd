@@ -47,13 +47,13 @@ describe('route protection', () => {
     expect(await screen.findByRole('heading', { name: 'تسجيل الدخول' })).toBeInTheDocument();
   });
 
-  it('sends "/" to the login page or to the dashboard of your role', async () => {
+  it('sends "/" to the login page or to the home page of your role', async () => {
     const anonymous = renderAt('/');
     await waitFor(() => expect(path(anonymous)).toBe('/login'));
 
     useSessionStore.setState({ status: 'authenticated', user: user('NURSE') });
     const nurse = renderAt('/');
-    await waitFor(() => expect(path(nurse)).toBe('/nurse'));
+    await waitFor(() => expect(path(nurse)).toBe('/nurse/bed-map'));
   });
 
   it("keeps a role out of another role's area and takes it home", async () => {
@@ -61,8 +61,8 @@ describe('route protection', () => {
 
     const router = renderAt('/admin');
 
-    await waitFor(() => expect(path(router)).toBe('/doctor'));
-    expect(await screen.findByText('هالصفحة مو من صلاحياتك، رجّعناك للوحتك')).toBeInTheDocument();
+    await waitFor(() => expect(path(router)).toBe('/doctor/patients'));
+    expect(await screen.findByText('هالصفحة مو من صلاحياتك، حوّلناك لصفحة البداية')).toBeInTheDocument();
   });
 
   it('shows a loading screen while the session is being restored', () => {
@@ -74,7 +74,7 @@ describe('route protection', () => {
   it('skips the login page when already signed in', async () => {
     useSessionStore.setState({ status: 'authenticated', user: user('PATIENT') });
     const router = renderAt('/login');
-    await waitFor(() => expect(path(router)).toBe('/patient'));
+    await waitFor(() => expect(path(router)).toBe('/patient/file'));
   });
 });
 
@@ -101,7 +101,7 @@ describe('LoginPage', () => {
     expect(fake.calls).toHaveLength(0);
   });
 
-  it('signs in and opens the dashboard of the role', async () => {
+  it('signs in and opens the role home page', async () => {
     fake.respond(() => ({
       status: 200,
       data: { accessToken: 'tok', expiresIn: 900, user: user('DOCTOR') },
@@ -110,7 +110,7 @@ describe('LoginPage', () => {
 
     await fillAndSubmit('doctor@nabd.demo', 'Admin@12345');
 
-    await waitFor(() => expect(path(router)).toBe('/doctor'));
+    await waitFor(() => expect(path(router)).toBe('/doctor/patients'));
     expect(JSON.parse(fake.calls[0].data as string)).toEqual({
       email: 'doctor@nabd.demo',
       password: 'Admin@12345',
@@ -127,7 +127,7 @@ describe('LoginPage', () => {
 
     await fillAndSubmit('admin@nabd.demo', 'Admin@12345');
 
-    await waitFor(() => expect(path(router)).toBe('/admin'));
+    await waitFor(() => expect(path(router)).toBe('/admin/departments'));
   });
 
   it('shows the server message when the password is wrong', async () => {
@@ -174,7 +174,7 @@ describe('LoginPage', () => {
     const list = await screen.findByRole('region', { name: 'اختار المستشفى' });
     await u.click(within(list).getByRole('button', { name: /مستشفى الشفاء/ }));
 
-    await waitFor(() => expect(path(router)).toBe('/patient'));
+    await waitFor(() => expect(path(router)).toBe('/patient/file'));
     const logins = fake.calls.filter((call) => call.url === '/auth/login');
     expect(JSON.parse(logins.at(-1)!.data as string).hospitalId).toBe('h2');
   });

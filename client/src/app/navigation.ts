@@ -14,7 +14,6 @@ import {
   FolderOpen,
   HeartPulse,
   History,
-  LayoutDashboard,
   LayoutGrid,
   MessageSquareWarning,
   MessagesSquare,
@@ -43,7 +42,7 @@ export type NavKey = `nav.${keyof Translation['nav']}`;
 export type NavGroupKey = `navGroups.${keyof Translation['navGroups']}`;
 
 export type NavItem = {
-  /** Path inside the role's area ('' is its dashboard), or an absolute path. */
+  /** Path inside the role's area, or an absolute path. */
   path: string;
   labelKey: NavKey;
   icon: LucideIcon;
@@ -53,7 +52,6 @@ export type NavItem = {
 
 export type NavGroup = { labelKey?: NavGroupKey; items: NavItem[] };
 
-const dashboard: NavItem = { path: '', labelKey: 'nav.dashboard', icon: LayoutDashboard };
 const leave: NavItem = { path: 'leave', labelKey: 'nav.leave', icon: CalendarOff, phase: 4 };
 const inventory: NavItem = {
   path: 'inventory',
@@ -72,7 +70,6 @@ const purchases: NavItem = {
 // Each role's sidebar, from the roles section of the project report.
 export const NAV_BY_ROLE: Record<Role, NavGroup[]> = {
   ADMIN: [
-    { items: [dashboard] },
     {
       labelKey: 'navGroups.hospital',
       items: [
@@ -104,7 +101,6 @@ export const NAV_BY_ROLE: Record<Role, NavGroup[]> = {
     },
   ],
   DOCTOR: [
-    { items: [dashboard] },
     {
       labelKey: 'navGroups.work',
       items: [
@@ -127,7 +123,6 @@ export const NAV_BY_ROLE: Record<Role, NavGroup[]> = {
     },
   ],
   NURSE: [
-    { items: [dashboard] },
     {
       labelKey: 'navGroups.work',
       items: [
@@ -142,7 +137,6 @@ export const NAV_BY_ROLE: Record<Role, NavGroup[]> = {
     { labelKey: 'navGroups.requests', items: [leave] },
   ],
   PHARMACIST: [
-    { items: [dashboard] },
     {
       labelKey: 'navGroups.work',
       items: [
@@ -154,7 +148,6 @@ export const NAV_BY_ROLE: Record<Role, NavGroup[]> = {
     { labelKey: 'navGroups.requests', items: [purchases, leave] },
   ],
   LAB_TECHNICIAN: [
-    { items: [dashboard] },
     {
       labelKey: 'navGroups.work',
       items: [
@@ -165,7 +158,6 @@ export const NAV_BY_ROLE: Record<Role, NavGroup[]> = {
     { labelKey: 'navGroups.requests', items: [purchases, leave] },
   ],
   RADIOLOGIST: [
-    { items: [dashboard] },
     {
       labelKey: 'navGroups.work',
       items: [
@@ -176,7 +168,6 @@ export const NAV_BY_ROLE: Record<Role, NavGroup[]> = {
     { labelKey: 'navGroups.requests', items: [purchases, leave] },
   ],
   CLEANER: [
-    { items: [dashboard] },
     {
       labelKey: 'navGroups.work',
       items: [{ path: 'tasks', labelKey: 'nav.cleaningTasks', icon: SprayCan, phase: 2 }],
@@ -184,7 +175,6 @@ export const NAV_BY_ROLE: Record<Role, NavGroup[]> = {
     { labelKey: 'navGroups.requests', items: [leave] },
   ],
   RECEPTIONIST: [
-    { items: [dashboard] },
     {
       labelKey: 'navGroups.work',
       items: [
@@ -196,7 +186,6 @@ export const NAV_BY_ROLE: Record<Role, NavGroup[]> = {
     { labelKey: 'navGroups.requests', items: [leave] },
   ],
   ACCOUNTANT: [
-    { items: [dashboard] },
     {
       labelKey: 'navGroups.work',
       items: [
@@ -209,7 +198,6 @@ export const NAV_BY_ROLE: Record<Role, NavGroup[]> = {
     { labelKey: 'navGroups.requests', items: [leave] },
   ],
   PATIENT: [
-    { items: [dashboard] },
     {
       labelKey: 'navGroups.care',
       items: [

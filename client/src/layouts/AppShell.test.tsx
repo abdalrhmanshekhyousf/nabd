@@ -36,13 +36,13 @@ beforeEach(() => {
 
 describe('AppShell', () => {
   it('shows the hospital, navigation, page title and "Powered by Nabd"', async () => {
-    renderAt('/admin');
+    renderAt('/admin/departments');
 
     expect(
-      await screen.findByRole('heading', { level: 1, name: 'لوحة التحكم' }),
+      await screen.findByRole('heading', { level: 1, name: 'الأقسام' }),
     ).toBeInTheDocument();
     const nav = screen.getAllByRole('navigation', { name: 'التنقل الرئيسي' })[0];
-    expect(within(nav).getByRole('link', { name: 'لوحة التحكم' })).toHaveAttribute(
+    expect(within(nav).getByRole('link', { name: 'الأقسام' })).toHaveAttribute(
       'aria-current',
       'page',
     );
@@ -52,7 +52,7 @@ describe('AppShell', () => {
 
   it('opens the navigation drawer, traps focus in it and closes on Escape', async () => {
     const user = userEvent.setup();
-    renderAt('/admin');
+    renderAt('/admin/departments');
 
     const openButton = await screen.findByRole('button', { name: 'فتح القائمة' });
     expect(openButton).toHaveAttribute('aria-expanded', 'false');
@@ -60,7 +60,7 @@ describe('AppShell', () => {
 
     const drawer = screen.getByRole('dialog', { name: 'التنقل الرئيسي' });
     await waitFor(() =>
-      expect(within(drawer).getByRole('link', { name: 'لوحة التحكم' })).toHaveFocus(),
+      expect(within(drawer).getByRole('link', { name: 'الأقسام' })).toHaveFocus(),
     );
 
     await user.keyboard('{Escape}');
@@ -70,11 +70,11 @@ describe('AppShell', () => {
 
   it('closes the drawer when any link in it is tapped, even the current page', async () => {
     const user = userEvent.setup();
-    renderAt('/admin');
+    renderAt('/admin/departments');
 
     await user.click(await screen.findByRole('button', { name: 'فتح القائمة' }));
     const drawer = screen.getByRole('dialog', { name: 'التنقل الرئيسي' });
-    await user.click(within(drawer).getByRole('link', { name: 'لوحة التحكم' }));
+    await user.click(within(drawer).getByRole('link', { name: 'الأقسام' }));
 
     await waitFor(() =>
       expect(screen.queryByRole('dialog', { name: 'التنقل الرئيسي' })).not.toBeInTheDocument(),
@@ -86,7 +86,7 @@ describe('AppShell', () => {
     { timeout: 20_000 },
     async () => {
       const user = userEvent.setup();
-      renderAt('/admin');
+      renderAt('/admin/departments');
 
       const bell = await screen.findByRole('button', { name: 'الإشعارات' });
       await user.click(bell);
@@ -104,7 +104,7 @@ describe('AppShell', () => {
 
   it('closes a menu when clicking outside it', async () => {
     const user = userEvent.setup();
-    renderAt('/admin');
+    renderAt('/admin/departments');
 
     await user.click(await screen.findByRole('button', { name: 'الإشعارات' }));
     await user.click(screen.getByRole('heading', { level: 2 }));
@@ -114,7 +114,7 @@ describe('AppShell', () => {
 
   it('shows the user, role and hospital in the account menu', async () => {
     const user = userEvent.setup();
-    const router = renderAt('/admin');
+    const router = renderAt('/admin/departments');
 
     await user.click(await screen.findByRole('button', { name: 'الحساب: مدير المستشفى' }));
     const panel = screen.getByRole('dialog', { name: 'الحساب: مدير المستشفى' });
@@ -127,7 +127,7 @@ describe('AppShell', () => {
 
   it('cycles the theme with the compact phone button', async () => {
     const user = userEvent.setup();
-    renderAt('/admin');
+    renderAt('/admin/departments');
 
     const compact = await screen.findByRole('button', { name: 'وضع العرض: حسب الجهاز' });
     await user.click(compact);
